@@ -1,0 +1,60 @@
+
+[1. Reference]      : mr president i would like to thank mr jonckheer for his excellent work and i think the directive as it was approved in the committee is very good
+[2. Baseline]       : interjections cool fragmentary suffice ghetto particularity reward designation studying europeo neoliberal cruellas overnight merrill ago tsagaropoulou tables toledo proof gurmai anomalies bonn competences embittered fao sahel grazing semi gramm
+[3. Prot-Only]      : mr president i would like to thank mr posselt for his excellent work and i think the directive as it was approved in the committee is very good
+[4. Corr-Only]      : mr president i would like to thank mr president for his excellent work and i have the directive as it was approved in the committee is very good
+[5. Full SCPC]      : mr president i would like to thank president barroso for his excellent work and i think the directive as it was approved in the committee is very good
+----------------------------------------------------------------------
+[1. Reference]      : fi mr president first i want to say that it is excellent that the european parliament recognises agriculture as a strategic sector in the context of food security
+[2. Baseline]       : interjections rescheduling well attacking bulldozers cmaf entertain decommission slowly persuasion deceased bovine quartet article martial caveant killilea receivership failed designs tighten corrs prets relaying proportionality corrects flames computerised spokesman
+[3. Prot-Only]      : fi mr president first i want to say that it is excellent that the european parliament depends agriculture as a strategic sector in the context of food security
+[4. Corr-Only]      : fi mr president first i want to say that it is excellent that the european parliament leads agriculture as a strategic sector in the context of food security
+[5. Full SCPC]      : fi mr president commissioner i want to say that it is excellent that the european parliament fails agriculture as a strategic sector in the context of food security
+----------------------------------------------------------------------
+[1. Reference]      : you gave us a very hopeful prospect maybe one day we will have you mr kallas and ms reding representing the commission at the same time
+[2. Baseline]       : interjections uyghur fti backyard kofi jansa transcription laid selective worsened aviles uyghur consists exclusions apportion misfortunes resourcing overhaul contracts scrutinize engaged measurements electricity crampton jpa misrepresented havana federal antonio
+[3. Prot-Only]      : you gave us a very much shall meets one day we will have you mr fatuzzo and ms reding containing the commission at the same time
+[4. Corr-Only]      : you gave us a very much imperialist sadly one day we will have already mr brok and ms liikanen representing the commission at the same time
+[5. Full SCPC]      : you heard us a very sorry madam president knows it day we will have been mr pasty and ms reding has the commission at the same time
+----------------------------------------------------------------------
+[1. Reference]      : our objective is both a simple and a clear one to give a european dimension to consumer protection by removing all risk of isolation of potential victims
+[2. Baseline]       : interjections uyghur fti backyard kofi jansa transcription laid selective worsened aviles klein nuncio sexism openness xviii amounting openness attracts arrogance unsuitable flexi unfamiliar europe revising divorced prize glynn caveri
+[3. Prot-Only]      : our objective is both a simple and a clear one to give a european dimension to consumer protection by removing all risk of coal of potential victims
+[4. Corr-Only]      : our objective is both a simple and a clear one to give a european dimension to consumer protection by removing all risk of buildings of potential victims
+[5. Full SCPC]      : mr objective is both a simple and a clear one to give a european dimension to consumer protection by removing all risk of the union victims
+----------------------------------------------------------------------
+[1. Reference]      : the issue of set aside must also of course be developed further set aside must be removed we should be cultivating food in these areas
+[2. Baseline]       : interjections uyghur fti backyard kofi jansa establishment dinner coca relates reproduce unmitigated shadow characterisation die bioethics transcription unie explanatory galvanising honey positive declarations realm criticism advert encausse juicing finalises
+[3. Prot-Only]      : the issue of set out must also of course be developed further set aside must be removed we should be amended food in these areas
+[4. Corr-Only]      : the issue of set aside must also of course be developed further set aside must be removed we should be to food in these areas
+[5. Full SCPC]      : the issue of set out must also of course be developed further and set aside must be removed we should be introduced food in these areas
+----------------------------------------------------------------------
+[1. Reference]      : if the commission is not planning such a communication why is this and how can the commission then guarantee transparent and efficient use of the esf
+[2. Baseline]       : interjections cool fragmentary heckled spouses relationship imposing assessments institut dormant know generally torts piia oswaldo demography villas sabotaged esmeralda wander prohibiting inefficient instructive misinterpreted meteorological rocky mike fifty marketable
+[3. Prot-Only]      : if the commission is not planning such a communication why is this and how can the commission then guarantee transparent and efficient use of the providers
+[4. Corr-Only]      : if the commission is not planning such a communication why is this and how can the commission then guarantee transparent and efficient use of the embargo
+[5. Full SCPC]      : if the commission is not planning being a communication why is this and how can the commission then guarantee transparent and efficient use of the programme
+----------------------------------------------------------------------
+[1. Reference]      : madam president euro atlantic economic relations are exceptionally important to both sides any commercial disputes should be settled by seeking transparent balanced solutions
+[2. Baseline]       : interjections uyghur fti backyard vigilance ying trotted saadawi there overran instance corpse stock simplifying facto drawbacks prevail electricity telling torts harmonisation marino oneminute fog regina vestige multifaceted appointing aeroplanes
+[3. Prot-Only]      : madam president euro atlantic economic relations are exceptionally important to both sides any commercial revenue should be begun by seeking transparent balanced solutions
+[4. Corr-Only]      : madam president euro atlantic economic relations are exceptionally important to both sides people any commercial flows of be done by seeking transparent balanced solutions
+[5. Full SCPC]      : is the euro atlantic a relations are personally important to both sides the commercial accountability should be done by seeking a balanced solutions
+----------------------------------------------------------------------
+[1. Reference]      : whilst this proposal was submitted in the name of safety and simplification its contents provide for little more than further bureaucracy and regulation
+[2. Baseline]       : interjections uyghur fti backyard vigilance ying trotted saadawi there overran vlad expediencies shyness cancels characterisation die bioethics transcription laid opted persisted elapsed pedestrians inherited exaggerations flank resulted reactions inherited
+[3. Prot-Only]      : whilst this proposal was submitted in the name of safety and simplification its contents provide for little more than further bureaucracy and regulation
+[4. Corr-Only]      : whilst this proposal was submitted the name of safety and simplification its contents already for little more than further history and regulation
+[5. Full SCPC]      : whilst this proposal was submitted in the french name safety and import its colleague provide work have to and further diseases and regulation
+----------------------------------------------------------------------
+[1. Reference]      : with regard to the composition of the programme committee the commission is able to accept amendment no in accordance with committee procedure
+[2. Baseline]       : interjections uyghur fti unmentioned birthday lagging intensely pdo hashem patio crime scapegoat nomenclatura wiechert unhappy evacuees hives pave hypocritically pretence malangre patriarchy advisor mathematics enterprise excact destruction verona cambodian
+[3. Prot-Only]      : with regard to the composition of the programme committee the commission is able to accept amendment no in accordance with committee procedure
+[4. Corr-Only]      : with regard to the closure of the programme committee on commission is able to accept amendment no in accordance with committee procedure
+[5. Full SCPC]      : with regard to the college of the programme for the commission is able to accept amendment no in rapporteur with committee on
+----------------------------------------------------------------------
+[1. Reference]      : fr inserting new provisions on the legal position of political groups constitutes the umpteenth time that these groups have been recognised
+[2. Baseline]       : interjections rescheduling rigidity fluidly sensitivity epo reciprocated unanswered moscovici galileo visitors appreciates frankly told subsonic mislead rapport artificially life objected prevailing bus inherited exaggerations discard inspections hole catalan ordinating
+[3. Prot-Only]      : fr nevertheless new provisions on the legal position of political groups constitutes the minutes time that these groups have been recognised
+[4. Corr-Only]      : fr the new provisions on the legal position of political groups constitutes the verts here that these groups have been recognised
+[5. Full SCPC]      : fr iii debate provisions on the legal position of political groups constitutes the european time that these groups have been recognised

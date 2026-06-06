@@ -1,0 +1,29 @@
+
+======================================================================
+PROFILING COMPLEXITY & LATENCY FOR SCPC-DeepSC
+======================================================================
+[ENVIRONMENT]
+OS: Linux 6.14.0-1015-nvidia
+Python: 3.12.3
+PyTorch: 2.11.0+cu130
+CUDA: 13.0
+GPU: NVIDIA GB10
+----------------------------------------------------------------------
+
+[PARAMETER COMPLEXITY]
+Baseline DeepSC backbone: 10,582,762
+Context encoder: 2,720
+Tx protection stage: 37,506
+Rx semantic corrector: 6,123,867
+Full SCPC-DeepSC: 16,746,855
+Added total: 6,164,093
+Overhead ratio: 58.25%
+
+Latency results (ms per sentence):
+Baseline end-to-end: 0.0779
+Full SCPC end-to-end: 0.3031
+Total overhead: 0.2252
+Context encoder: 0.0027
+Tx protection stage: 0.0014
+Rx corrector stage: 0.2161
+======================================================================

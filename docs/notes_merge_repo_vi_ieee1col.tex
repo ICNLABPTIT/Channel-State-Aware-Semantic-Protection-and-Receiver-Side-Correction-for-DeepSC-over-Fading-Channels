@@ -1,0 +1,25 @@
+\documentclass[12pt,onecolumn,draftclsnofoot]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{Ghi Chú Ghép Gói SCPC vào Repo DeepSC Gốc}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Mục tiêu}
+Tài liệu này tóm tắt các lưu ý kỹ thuật khi ghép gói SCPC vào repo DeepSC gốc. Mục tiêu là giữ baseline cũ nguyên vẹn, đồng thời mở một nhánh độc lập cho hướng \textit{sensing-assisted channel-aware semantic protection and correction}.
+\section{Nguyên tắc ghép repo}
+Thứ nhất, không sửa trực tiếp nhánh baseline đã dùng cho bài cũ. Thứ hai, không ghi đè các file cốt lõi của DeepSC nếu chưa thật sự cần thiết. Thứ ba, mọi thay đổi mới phải được đưa vào một nhánh riêng và có log cấu hình đi kèm.
+\section{Các file cần thêm}
+Các file mới gồm bộ mã hoá ngữ cảnh, khối semantic protection, semantic corrector, wrapper, các hàm tiện ích, script huấn luyện, script đánh giá, script ablation, và script sinh bảng \LaTeX. Các file này được thiết kế để bao quanh backbone DeepSC thay vì thay thế backbone.
+\section{Các điểm cần kiểm tra trước khi chạy}
+Cần kiểm tra ba nội dung. Một là đường dẫn dữ liệu và file từ điển trong repo gốc có còn đúng trên máy chạy hay không. Hai là quy ước chỉ số PAD/BOS/EOS trong bộ từ điển có trùng với các script SCPC hay không. Ba là baseline phải được chạy lại trong cùng điều kiện dữ liệu, độ dài câu, kênh, SNR, số epoch, batch size, và luật giải mã, nếu muốn so sánh trực tiếp với SCPC.
+\section{Trình tự chạy khuyến nghị}
+Nghiên cứu sinh nên chạy theo bốn bước. Bước một là tái lập baseline DeepSC gốc. Bước hai là chạy SCPC không có corrector để xác minh semantic protection hoạt động. Bước ba là thêm semantic corrector. Bước bốn là mới tăng độ giàu của vector ngữ cảnh hoặc thay pseudo-sensing bằng sensing thật.
+\section{Các lỗi thường gặp}
+Lỗi thường gặp nhất là nhầm token id, dẫn đến huấn luyện vẫn chạy nhưng đánh giá sai hoàn toàn. Lỗi thứ hai là thay đổi quá nhiều thành phần cùng lúc, làm không thể quy kết nguồn gốc cải thiện. Lỗi thứ ba là dùng ngay các chỉ số nặng như BERTScore trước khi pipeline cơ bản ổn định.
+\section{Kết luận}
+Gói SCPC nên được ghép theo hướng tối thiểu xâm lấn. Điều quan trọng nhất là giữ được baseline DeepSC gốc làm mốc so sánh, đồng thời cô lập vai trò của semantic protection, semantic correction, và context sensing trong một nhánh thực nghiệm riêng.
+\end{document}
