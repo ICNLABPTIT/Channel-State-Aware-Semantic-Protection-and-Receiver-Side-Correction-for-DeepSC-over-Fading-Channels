@@ -1,0 +1,208 @@
+\documentclass[11pt,onecolumn,draftclsnofoot]{IEEEtran}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlist{nosep,leftmargin=*}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  showstringspaces=false
+}
+\newcommand{\checkpoint}[1]{\noindent\textbf{Checkpoint #1.}}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\tablename}{Bảng}
+
+\title{Hướng dẫn chạy bản sửa SCPC-DeepSC theo các ý kiến phản biện}
+\author{Tài liệu kỹ thuật nội bộ}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tài liệu này hướng dẫn chạy code sửa cho SCPC-DeepSC trên liên kết SISO fading. Bản sửa tập trung vào năm điểm có ảnh hưởng trực tiếp đến tính đúng đắn của kết quả: mô hình CSI có nguồn gốc vật lý, ràng buộc công suất và số lần sử dụng kênh, hiệu chuẩn confidence tại receiver, tách validation khỏi test, và báo cáo độ phức tạp cùng các chỉ số semantic. Mỗi checkpoint chỉ rõ điều kiện đạt và tệp dữ liệu phải xuất.
+\end{abstract}
+
+\section{Phạm vi và thay đổi chính}
+Trong kịch bản truyền câu văn qua liên kết fading, transmitter cần điều chỉnh encoder output theo channel condition nhưng không được sử dụng thông tin chỉ xuất hiện tại receiver. Nút thắt của code cũ là dùng channel proxy cố định, equalization bằng hệ số kênh chính xác, và chọn checkpoint trên test set. Bản sửa dùng pilot tại receiver, feedback CSI lượng tử hóa/trễ tại transmitter, và validation được tách cố định từ tập train.
+
+Tín hiệu sau channel encoder được chuẩn hóa theo từng câu:
+\begin{equation}
+\mathbf{x}=\sqrt{P}\frac{\mathbf{v}}
+{\sqrt{N^{-1}\lVert\mathbf{v}\rVert_2^2}}.
+\label{eq:power}
+\end{equation}
+Phương trình~\eqref{eq:power} giữ công suất complex-symbol trung bình bằng $P$ cho mọi phương pháp, do đó chênh lệch decoder output không thể được giải thích bằng việc tăng năng lượng phát.
+
+Mô hình kênh sử dụng
+\begin{equation}
+\mathbf{y}=h\mathbf{x}+\mathbf{n}, \qquad
+\mathbf{n}\sim\mathcal{CN}(\mathbf{0},\sigma_n^2\mathbf{I}).
+\label{eq:channel}
+\end{equation}
+Phương trình~\eqref{eq:channel} tạo fading riêng cho từng câu và giữ cùng số channel uses giữa baseline và SCPC-DeepSC.
+
+Receiver ước lượng $h$ từ $N_{\mathrm p}$ pilot, trong khi transmitter nhận phiên bản lượng tử hóa và có thể bị trễ:
+\begin{equation}
+\widehat h_{\mathrm{rx}}=\frac{1}{N_{\mathrm p}}
+\sum_{k=1}^{N_{\mathrm p}}y_{\mathrm p,k},
+\qquad
+\widehat h_{\mathrm{tx}}=Q_B\!\left(\widehat h_{\mathrm{rx}}[t-d]\right).
+\label{eq:csi}
+\end{equation}
+Phương trình~\eqref{eq:csi} xác định rõ CSI tại hai phía; $B$ điều khiển feedback resolution và $d$ điều khiển CSI aging.
+
+Receiver correction dùng confidence đã hiệu chuẩn:
+\begin{equation}
+g_t=\mathbb{1}\!\left[
+\max_v \operatorname{softmax}(\mathbf{z}_t/T)_v<\tau_{\mathrm{conf}}
+\right].
+\label{eq:gate}
+\end{equation}
+Phương trình~\eqref{eq:gate} chỉ kích hoạt correction tại token có confidence thấp; nhiệt độ $T$ được chọn trên validation set, không dùng test set.
+
+\section{Cấu trúc code mới}
+Code cũ được giữ để tái lập kết quả trước phản biện. Các chạy mới chỉ sử dụng:
+\begin{lstlisting}
+reviewer_revision/
+scripts/reviewer_revision/
+run_reviewer_revision_main.sh
+run_reviewer_revision_diagnostics.sh
+requirements_revision.txt
+\end{lstlisting}
+Không trộn `utils\_scpc.py` hoặc các script `run\_multi\_seed\_*` cũ vào kết quả sửa.
+
+\section{Chuẩn bị dữ liệu và môi trường}
+Cài môi trường:
+\begin{lstlisting}
+pip install -r requirements_revision.txt
+python scripts/reviewer_revision/smoke_test.py
+\end{lstlisting}
+Thư mục dữ liệu phải có:
+\begin{lstlisting}
+DATA_ROOT/europarl/train_data.pkl
+DATA_ROOT/europarl/test_data.pkl
+DATA_ROOT/europarl/vocab.json
+\end{lstlisting}
+
+\checkpoint{0: Kiểm tra code}
+Lệnh smoke test phải kết thúc với `OK`. Năm kiểm tra bắt buộc gồm: công suất bằng một, fading khác nhau theo mẫu, high-confidence gate không can thiệp, train/validation không giao nhau, và forward/backward không sinh NaN.
+
+\checkpoint{1: Khóa phân hoạch dữ liệu}
+Sau lần train đầu tiên, kiểm tra `split\_manifest.json`. Hai tập index phải không giao nhau; `test\_data.pkl` không được dùng trong quá trình chọn checkpoint hoặc hyperparameter.
+
+\section{Chạy protocol chính}
+Chạy năm seed, hai channel và năm phương pháp:
+\begin{lstlisting}
+./run_reviewer_revision_main.sh DATA_ROOT \
+  runs/reviewer_revision 80
+\end{lstlisting}
+Các phương pháp gồm: `baseline`, `tx\_only`, `rx\_only`, `no\_context\_full`, và `scpc\_full`. `no\_context\_full` giữ các module phụ nhưng đặt context bằng không, nên tách được tác động của CSI khỏi tác động do tăng số tham số.
+
+\checkpoint{2: Huấn luyện}
+Mỗi thư mục chạy phải có:
+\begin{lstlisting}
+run_config.json
+split_manifest.json
+train_history.csv
+checkpoint_last.pt
+best_model.pt
+\end{lstlisting}
+`run\_config.json` phải ghi seed, channel, CSI mode, pilot symbols, feedback bits, feedback delay, công suất, loss weights và toàn bộ hyperparameter.
+
+\checkpoint{3: Hiệu chuẩn confidence}
+Các phương pháp có corrector phải xuất `calibration.json`. Điều kiện đạt là `after\_nll <= before\_nll`; ECE sau hiệu chuẩn nên giảm hoặc không tăng đáng kể. Nếu ECE tăng, không dùng nhiệt độ đó cho test.
+
+\checkpoint{4: Công suất và tài nguyên truyền}
+Trong `evaluation.json`, kiểm tra `mean\_tx\_power`, `std\_tx\_power`, `data\_channel\_uses`, `pilot\_channel\_uses`, `forward\_channel\_uses\_total` và `feedback\_bits\_total`. Điều kiện đạt là công suất trung bình gần $1$ với sai số số học nhỏ và `data\_channel\_uses` giống nhau giữa mọi phương pháp tại cùng input length. Pilot overhead phải giống nhau; feedback overhead được báo riêng cho các phương pháp dùng transmitter CSI.
+
+\checkpoint{5: Kết quả chính}
+Mỗi SNR phải xuất: Exact Match, Token Accuracy, BLEU-1, BERTScore-F1, semantic outage, critical-token recall, CSI-NMSE, feedback MSE, correction activation, correction success, correction harm và confidence ECE. Không kết luận semantic preservation chỉ từ Exact Match hoặc BLEU-1.
+
+\section{Phân tích Rayleigh 5 dB và cơ chế bên trong}
+Chạy:
+\begin{lstlisting}
+./run_reviewer_revision_diagnostics.sh DATA_ROOT \
+  runs/reviewer_revision/scpc_full_Rayleigh_seed42/best_model.pt \
+  runs/reviewer_revision/diagnostics_seed42
+\end{lstlisting}
+Script tạo các control `causal`, `zero`, `shuffled`; quét số pilot, số bit feedback và feedback delay; đồng thời xuất complexity và protection-score sensitivity.
+
+\checkpoint{6: Xác nhận tác động của CSI}
+Gain chỉ được gán cho channel awareness khi `causal` tốt hơn `zero` và `shuffled` trên cùng channel realization. Nếu ba cấu hình gần nhau, sửa claim thành learned protection/correction, không khẳng định CSI adaptation.
+
+\checkpoint{7: Giải thích điểm 5 dB}
+Đối chiếu bốn nhóm dữ liệu: `mean\_csi\_nmse`, `correction\_activation\_rate`, `correction\_success\_rate\_given\_activation`, và `correction\_harm\_rate\_given\_activation`. Kết luận nguyên nhân chỉ được đưa ra khi một biến thay đổi nhất quán theo seed và phù hợp với chênh lệch metric. Nếu CI chứa không, ghi rõ chưa đủ bằng chứng về suy giảm ổn định.
+
+\checkpoint{8: Ý nghĩa của protection score}
+Tệp `protection\_score\_summary.json` báo Spearman correlation giữa learned score và reconstruction sensitivity. Nếu correlation thấp, toàn bài dùng thuật ngữ `learned token-protection score`; không dùng `semantic importance`.
+
+\section{Hyperparameter và thống kê}
+Quét transmitter trước:
+\begin{lstlisting}
+python scripts/reviewer_revision/run_hyperparameter_sweep.py \
+  --data-root DATA_ROOT --out-root runs/sweep_tx \
+  --stage tx --channel Rayleigh
+\end{lstlisting}
+Sau khi khóa $\alpha$ và $\lambda_{\mathrm{prot}}$, quét receiver:
+\begin{lstlisting}
+python scripts/reviewer_revision/run_hyperparameter_sweep.py \
+  --data-root DATA_ROOT --out-root runs/sweep_rx \
+  --stage rx --channel Rayleigh \
+  --fixed-alpha 0.3 --fixed-lambda-protection 0.02
+\end{lstlisting}
+
+\checkpoint{9: Chọn hyperparameter}
+Chỉ dùng `best\_validation\_loss` trong các tệp `sweep\_*.csv`. Không đọc test metric để chọn cấu hình. Sau khi khóa cấu hình, chạy lại toàn bộ seed từ đầu.
+
+Tổng hợp nhiều seed:
+\begin{lstlisting}
+python scripts/reviewer_revision/aggregate_results.py \
+  --input-root runs/reviewer_revision \
+  --out-dir runs/reviewer_revision/aggregate
+\end{lstlisting}
+`paired\_comparison.csv` phải báo mean difference và bootstrap 95\% CI. Chỉ dùng từ `significant` hoặc `consistent gain` khi CI của chênh lệch không chứa 0.
+
+\section{Độ phức tạp}
+Script `profile\_complexity.py` xuất active parameter count, module-wise parameter count, profiler FLOPs, mean latency, standard deviation, P50 và P95. Latency phải đo cùng batch size, sequence length, thiết bị, warm-up và số lần lặp.
+
+\checkpoint{10: Quyết định trade-off}
+Bảng cuối phải so sánh baseline và SCPC-DeepSC về metric, parameter, FLOPs và latency. Chỉ khẳng định overhead hợp lý khi gain dưới Rayleigh còn tồn tại sau power control và CSI controls.
+
+\section{Danh mục dữ liệu bắt buộc phải lưu}
+\begin{table}[!h]
+\centering
+\caption{Dữ liệu cần xuất cho bản sửa.}
+\begin{tabular}{p{0.29\linewidth}p{0.64\linewidth}}
+\toprule
+Tệp & Nội dung bắt buộc \\
+\midrule
+`run\_config.json` & Toàn bộ cấu hình mô hình, channel, CSI, loss và seed. \\
+`split\_manifest.json` & Index train/validation và split seed. \\
+`train\_history.csv` & Loss từng epoch và validation loss. \\
+`calibration.json` & Temperature, NLL và ECE trước/sau hiệu chuẩn. \\
+`evaluation.json` & Metric, power, CSI, gate, semantic, pilot/data channel uses và feedback bits theo SNR. \\
+`predictions\_snr\_*.csv` & Prediction, reference và metric theo từng câu. \\
+`complexity.json` & Parameter, FLOPs và latency. \\
+`protection\_score\_summary.json` & Correlation với reconstruction sensitivity. \\
+`multi\_seed\_summary.csv` & Mean, standard deviation và 95\% CI. \\
+`paired\_comparison.csv` & Chênh lệch paired giữa SCPC và baseline. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Điều kiện khóa kết luận}
+Bản thảo chỉ nên khóa khi đồng thời thỏa bốn điều kiện: (i) power và data channel uses bằng nhau, đồng thời pilot/feedback overhead được báo cáo; (ii) CSI causal tốt hơn control zero/shuffled; (iii) metric semantic và lexical cùng được báo cáo; và (iv) Rayleigh 5 dB được giải thích bằng dữ liệu cơ chế, không bằng suy đoán. Phạm vi vẫn là SISO block fading; MIMO, multi-user và feedback thực nghiệm được để cho nghiên cứu tiếp theo.
+
+\end{document}
