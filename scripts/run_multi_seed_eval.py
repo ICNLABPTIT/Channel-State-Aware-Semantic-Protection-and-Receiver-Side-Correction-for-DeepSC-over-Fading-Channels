@@ -209,7 +209,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Multi-seed evaluation")
     p.add_argument('--out-root', default='runs/multi_seed')
     p.add_argument('--data-root',
-                   default='/home/trungkien/paper/deepsc_scpc/data/')
+                   default='/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/')
     p.add_argument('--methods', nargs='+',
                    default=['baseline', 'tx_prot', 'rx_corr', 'scpc_full'])
     p.add_argument('--channels', nargs='+', default=['AWGN', 'Rayleigh'])

@@ -14,7 +14,7 @@ from torch.utils.data import Dataset
 
 class EurDataset(Dataset):
     def __init__(self, split='train'):
-        data_dir = '/home/trungkien/paper/deepsc_scpc/data/'
+        data_dir = '/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/'
         with open(data_dir + 'europarl/{}_data.pkl'.format(split), 'rb') as f:
             self.data = pickle.load(f)
 

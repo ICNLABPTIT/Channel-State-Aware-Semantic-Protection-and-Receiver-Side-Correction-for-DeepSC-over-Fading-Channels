@@ -34,7 +34,7 @@ def parse_args():
     parser.add_argument('--corr-layers', default=2, type=int)
     parser.add_argument('--train-snr-list', nargs='+', type=float, default=[0, 5, 10, 15, 20])
     parser.add_argument('--eval-snr-list', nargs='+', type=float, default=[0, 5, 10, 15, 20])
-    parser.add_argument('--data-root', default='/home/trungkien/paper/deepsc_scpc/data/', type=str)
+    parser.add_argument('--data-root', default='/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/', type=str)
     parser.add_argument('--alpha', type=float, default=0.2, help='Protection distribution strength')
     parser.add_argument('--scale-min', type=float, default=0.5, help='Scale floor')
     parser.add_argument('--disable-protection', action='store_true', help='Disable Protection')

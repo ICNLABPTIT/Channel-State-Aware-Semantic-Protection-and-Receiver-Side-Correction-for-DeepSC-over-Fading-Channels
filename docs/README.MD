@@ -1,31 +1,31 @@
 python scripts/train_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --channel AWGN \
   --checkpoint-path runs/baseline_awgn/checkpoint.pth
 
 
 python scripts/evaluate_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --checkpoint-path runs/baseline_awgn/checkpoint.pth \
   --channel AWGN \
   --snr-list 0 5 10 15 20 \
   --save-json runs/baseline_awgn/eval.json
 
 
-PYTHONPATH=/home/trungkien/paper/deepsc_scpc/ python scripts/train_scpc.py \
+PYTHONPATH=/mnt/vm_storage/ai/kiennt/scpc-deepsc/ python scripts/train_scpc.py \
   --channel Rayleigh \
   --checkpoint-path runs/scpc_rayleigh \
   --train-snr-list 0 5 10 15 20 \
   --eval-snr-list 0 5 10 15 20 \
-  --data-root /home/trungkien/paper/deepsc_scpc/data/
+  --data-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/data/
 
 
-PYTHONPATH=/home/trungkien/paper/deepsc_scpc/ python scripts/evaluate_scpc_extended.py \
+PYTHONPATH=/mnt/vm_storage/ai/kiennt/scpc-deepsc/ python scripts/evaluate_scpc_extended.py \
   --checkpoint-path runs/scpc_rayleigh/checkpoint_last.pth \
   --channel Rayleigh \
   --snr-list 0 5 10 15 20 \
   --save-json runs/scpc_rayleigh/eval_extended.json
-  --data-root /home/trungkien/paper/deepsc_scpc/data/
+  --data-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/data/
 
 
 
@@ -37,30 +37,30 @@ python scripts/compare_protocol_scpc.py \
 
 
 python scripts/train_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --channel Rayleigh \
   --checkpoint-path runs/baseline_rayleigh/checkpoint.pth
 
-PYTHONPATH=/home/trungkien/paper/deepsc_scpc/ python scripts/train_scpc.py \
+PYTHONPATH=/mnt/vm_storage/ai/kiennt/scpc-deepsc/ python scripts/train_scpc.py \
   --channel AWGN \
   --checkpoint-path runs/scpc_awgn \
   --train-snr-list 0 5 10 15 20 \
   --eval-snr-list 0 5 10 15 20 \
-  --data-root /home/trungkien/paper/deepsc_scpc/data/
+  --data-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/data/
 
 python scripts/evaluate_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --checkpoint-path runs/baseline_rayleigh/checkpoint.pth \
   --channel Rayleigh \
   --snr-list 0 5 10 15 20 \
   --save-json runs/baseline_rayleigh/eval.json
 
-PYTHONPATH=/home/trungkien/paper/deepsc_scpc/ python scripts/evaluate_scpc_extended.py \
+PYTHONPATH=/mnt/vm_storage/ai/kiennt/scpc-deepsc/ python scripts/evaluate_scpc_extended.py \
   --checkpoint-path runs/scpc_awgn/checkpoint_last.pth \
   --channel AWGN \
   --snr-list 0 5 10 15 20 \
   --save-json runs/scpc_awgn/eval_extended.json
-  --data-root /home/trungkien/paper/deepsc_scpc/data/
+  --data-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/data/
 
 PHASE 2
 

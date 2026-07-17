@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import os
 
-repo_root = "/home/trungkien/paper/deepsc_scpc/data"
+repo_root = "/mnt/vm_storage/ai/kiennt/scpc-deepsc/data"
 sys.path.insert(0, repo_root)
 
 from dataset import EurDataset, collate_data

@@ -18,7 +18,7 @@ def run(cmd, log_path=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo-root', default='.', type=str)
-    ap.add_argument('--data-root', default='/home/trungkien/paper/deepsc_scpc/data/', type=str)
+    ap.add_argument('--data-root', default='/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/', type=str)
     ap.add_argument('--out-root', default='runs_scpc', type=str)
     ap.add_argument('--channels', nargs='+', default=['AWGN', 'Rayleigh', 'Rician'])
     ap.add_argument('--train-snr-list', nargs='+', type=float, default=[0, 5, 10, 15, 20])

@@ -3,7 +3,7 @@ python preprocess_text.py
 # phase 1
 
 python scripts/train_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --channel AWGN \
   --seed 42 \
   --epochs 80 \
@@ -11,7 +11,7 @@ python scripts/train_baseline_upstream.py \
   --checkpoint-path runs/phase1/baseline_awgn/checkpoint.pth
 
 python scripts/train_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --channel Rayleigh \
   --seed 42 \
   --epochs 80 \
@@ -19,14 +19,14 @@ python scripts/train_baseline_upstream.py \
   --checkpoint-path runs/phase1/baseline_rayleigh/checkpoint.pth
 
 python scripts/evaluate_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --checkpoint-path runs/phase1/baseline_awgn/checkpoint.pth/ \
   --channel AWGN \
   --snr-list 0 5 10 15 20 \
   --save-json runs/phase1/baseline_awgn/eval_baseline_awgn.json
 
 python scripts/evaluate_baseline_upstream.py \
-  --repo-root /home/trungkien/paper/deepsc_scpc/ \
+  --repo-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/ \
   --checkpoint-path runs/phase1/baseline_rayleigh/checkpoint.pth/ \
   --channel Rayleigh \
   --snr-list 0 5 10 15 20 \

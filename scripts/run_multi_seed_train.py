@@ -70,7 +70,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Multi-seed training pipeline")
     p.add_argument('--out-root', default='runs/multi_seed', type=str)
     p.add_argument('--data-root',
-                   default='/home/trungkien/paper/deepsc_scpc/data/', type=str)
+                   default='/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/', type=str)
     p.add_argument('--methods', nargs='+',
                    default=['baseline', 'tx_prot', 'rx_corr', 'scpc_full'])
     p.add_argument('--channels', nargs='+', default=['AWGN', 'Rayleigh'])

@@ -69,7 +69,7 @@ def parse_args():
     parser.add_argument('--context-dim', default=32, type=int)
     parser.add_argument('--corr-layers', default=2, type=int)
     parser.add_argument('--snr-list', nargs='+', type=float, default=[0, 5, 10, 15, 20])
-    parser.add_argument('--data-root', default='/home/trungkien/paper/deepsc_scpc/data/', type=str)
+    parser.add_argument('--data-root', default='/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/', type=str)
     parser.add_argument('--seed', default=42, type=int)
     parser.add_argument('--baseline-mode', action='store_true', help='Evaluate original DeepSC with utils.greedy_decode')
     parser.add_argument('--save-json', default='scpc_eval_results.json', type=str)

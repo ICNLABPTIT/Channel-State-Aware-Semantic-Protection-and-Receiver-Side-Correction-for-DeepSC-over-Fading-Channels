@@ -49,12 +49,12 @@ export PYTHONPATH="."
 # Step 1: Train all 24 runs (≈ 24 × ~30min depending on GPU)
 python scripts/run_multi_seed_train.py \
     --out-root runs/multi_seed \
-    --data-root /home/trungkien/paper/deepsc_scpc/data/
+    --data-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/data/
 
 # Step 2: Evaluate all trained models
 python scripts/run_multi_seed_eval.py \
     --out-root runs/multi_seed \
-    --data-root /home/trungkien/paper/deepsc_scpc/data/
+    --data-root /mnt/vm_storage/ai/kiennt/scpc-deepsc/data/
 
 # Step 3: Generate comparison tables and plots
 python scripts/run_multi_seed_analysis.py \

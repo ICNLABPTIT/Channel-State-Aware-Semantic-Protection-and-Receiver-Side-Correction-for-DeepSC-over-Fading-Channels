@@ -143,7 +143,7 @@ def decode(seq_idx, idx_to_token, delim=None, stop_at_end=True):
 
 
 def main(args):
-    data_dir = '/home/trungkien/paper/deepsc_scpc/data/'
+    data_dir = '/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/'
     args.input_data_dir = data_dir + args.input_data_dir
     args.output_train_dir = data_dir + args.output_train_dir
     args.output_test_dir = data_dir + args.output_test_dir

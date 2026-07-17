@@ -127,7 +127,7 @@ Aggregate và visualize:
 
 ## Open Questions
 
-1. **Data root path**: Hiện tại hardcoded `/home/trungkien/paper/deepsc_scpc/data/`. Có muốn thêm option `--data-root` để flexible hơn không? (Script mới sẽ có `--data-root` argument)
+1. **Data root path**: Hiện tại hardcoded `/mnt/vm_storage/ai/kiennt/scpc-deepsc/data/`. Có muốn thêm option `--data-root` để flexible hơn không? (Script mới sẽ có `--data-root` argument)
 
 2. **BERTScore**: Cần cài `bert-score` package. Nếu chưa cài thì script sẽ fallback sang token-level F1 proxy. OK?
 
